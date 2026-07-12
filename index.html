@@ -7,7 +7,9 @@
       name="description"
       content="Maksim Pachkouski — Databricks MVP, data platform enthusiast, and community contributor."
     />
+    <meta name="theme-color" content="#0f6b58" />
     <title>Maksim Pachkouski · Databricks MVP</title>
+    <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -74,11 +76,9 @@
       .button.primary { background: var(--lime); }
       .button.secondary { border-color: var(--line); }
 
-      .portrait { position: relative; min-height: 405px; display: grid; place-items: center; overflow: hidden; background: var(--green); }
-      .portrait::before { content: ""; position: absolute; width: 330px; height: 330px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; }
-      .portrait::after { content: ""; position: absolute; inset: 20px; border: 1px solid rgba(255,255,255,.18); }
-      .monogram { z-index: 1; color: var(--lime); font-size: clamp(7rem, 17vw, 11rem); font-weight: 800; line-height: 1; letter-spacing: -.14em; transform: translateX(-.08em); }
-      .portrait-note { z-index: 1; position: absolute; left: 28px; bottom: 26px; color: #fff; font: .67rem/1.5 "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+      .portrait { position: relative; min-height: 405px; overflow: hidden; background: transparent; }
+      .portrait img { width: 100%; height: 100%; min-height: 405px; display: block; object-fit: contain; object-position: center bottom; }
+      .portrait-note { z-index: 1; position: absolute; left: 22px; bottom: 20px; padding: 8px 10px; background: var(--lime); color: var(--ink); font: .63rem/1.5 "DM Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
 
       .statement { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 0; display: flex; justify-content: space-between; gap: 24px; color: var(--muted); font: .74rem/1.5 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
       .statement strong { color: var(--green); }
@@ -93,6 +93,12 @@
       .focus-number { color: var(--orange); font: .75rem "DM Mono", monospace; }
       h3 { margin: 50px 0 13px; font-size: 1.33rem; letter-spacing: -.045em; }
       .focus-card p { color: var(--muted); font-size: .9rem; line-height: 1.65; margin: 0; }
+      .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); }
+      .project-grid .focus-card { min-height: 275px; border-bottom: 1px solid var(--line); }
+      .project-grid .focus-card:nth-child(odd) { border-left: 1px solid var(--line); }
+      .project-link { display: inline-block; margin-top: 23px; color: var(--green); font-size: .8rem; font-weight: 800; }
+      .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .project-link.disabled { color: var(--muted); cursor: default; }
 
       .mvp { background: var(--ink); color: #f5f7ed; }
       .mvp-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 60px; align-items: end; }
@@ -105,7 +111,8 @@
       .contact h2 { max-width: 780px; margin: 20px auto 30px; }
       .contact h2 span { color: var(--green); }
       .contact p { max-width: 520px; margin: auto; color: var(--muted); line-height: 1.7; }
-      .contact .button { margin-top: 32px; }
+      .contact .actions { justify-content: center; }
+      .contact .actions .button { margin-top: 0; }
       footer { border-top: 1px solid var(--line); padding: 27px 0; display: flex; justify-content: space-between; color: var(--muted); font: .7rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
 
       @media (max-width: 720px) {
@@ -117,8 +124,9 @@
         .portrait { min-height: 300px; }
         .statement { flex-direction: column; }
         section { padding: 78px 0; }
-        .focus-grid { grid-template-columns: 1fr; }
+        .focus-grid, .project-grid { grid-template-columns: 1fr; }
         .focus-card, .focus-card:first-child { border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .project-grid .focus-card:nth-child(odd) { border-left: 1px solid var(--line); }
         footer { gap: 12px; flex-direction: column; }
       }
     </style>
@@ -129,7 +137,9 @@
         <a class="brand" href="#top">maksim<span>.</span></a>
         <div class="nav-links">
           <a href="#focus">Focus</a>
+          <a href="#projects">Projects</a>
           <a href="#mvp">MVP</a>
+          <a href="https://medium.com/@protmaks" target="_blank" rel="noopener noreferrer">Blog ↗</a>
           <a href="#contact">Connect ↗</a>
         </div>
       </nav>
@@ -138,16 +148,16 @@
     <main id="top">
       <div class="wrap hero">
         <div>
-          <div class="eyebrow">Data + AI practitioner</div>
+          <div class="eyebrow">Senior Data Engineer · Databricks Architect</div>
           <h1>Maksim<br />Pachkouski<br /><em>Databricks MVP.</em></h1>
-          <p class="intro">I help turn ambitious data ideas into reliable platforms, useful products, and stronger technical communities.</p>
+          <p class="intro">Senior Data Engineer and Databricks Architect helping teams turn ambitious data ideas into reliable platforms, useful products, and stronger technical communities.</p>
           <div class="actions">
             <a class="button primary" href="#contact">Start a conversation ↗</a>
             <a class="button secondary" href="#focus">Explore my work ↓</a>
           </div>
         </div>
-        <aside class="portrait" aria-label="Maksim Pachkouski monogram">
-          <div class="monogram">MP</div>
+        <aside class="portrait">
+          <img src="assets/maksim-pachkouski.png" alt="Maksim Pachkouski" />
           <div class="portrait-note">Building with data<br />from idea to impact</div>
         </aside>
       </div>
@@ -185,10 +195,46 @@
         </div>
       </section>
 
+      <section class="wrap" id="projects">
+        <div class="section-heading">
+          <div class="label">02 / Pet projects</div>
+          <div>
+            <h2>Small experiments, real curiosity.</h2>
+            <p class="section-copy">I also build independent tools and experiments. Each project is a space to explore an idea, learn quickly, and make something useful.</p>
+          </div>
+        </div>
+        <div class="project-grid">
+          <article class="focus-card">
+            <div class="focus-number">01</div>
+            <h3>MaksPilot</h3>
+            <p>A personal project built from curiosity and a desire to make technology more useful.</p>
+            <a class="project-link" href="https://makspilot.com" target="_blank" rel="noopener noreferrer">Visit makspilot.com ↗</a>
+          </article>
+          <article class="focus-card">
+            <div class="focus-number">02</div>
+            <h3>All JSON</h3>
+            <p>A focused experiment around working with structured data in simple, practical ways.</p>
+            <a class="project-link" href="https://alljson.com" target="_blank" rel="noopener noreferrer">Visit alljson.com ↗</a>
+          </article>
+          <article class="focus-card">
+            <div class="focus-number">03</div>
+            <h3>Box Tests</h3>
+            <p>An independent project and a place to test ideas from concept through to a working product.</p>
+            <a class="project-link" href="https://boxtests.com" target="_blank" rel="noopener noreferrer">Visit boxtests.com ↗</a>
+          </article>
+          <article class="focus-card">
+            <div class="focus-number">04 / TBD</div>
+            <h3>OMyGraph</h3>
+            <p>An idea in progress. More to share as the project takes shape.</p>
+            <span class="project-link disabled">Coming soon</span>
+          </article>
+        </div>
+      </section>
+
       <section class="mvp" id="mvp">
         <div class="wrap mvp-grid">
           <div>
-            <div class="label">02 / Databricks MVP</div>
+            <div class="label">03 / Databricks MVP</div>
             <h2>Learning in public. Building in the open.</h2>
           </div>
           <div>
@@ -202,7 +248,10 @@
         <div class="label">03 / Let’s connect</div>
         <h2>Have a data challenge <span>worth talking about?</span></h2>
         <p>I’m always glad to meet people building thoughtful things with data, analytics, and AI.</p>
-        <a class="button primary" href="mailto:hello@dtbrix.com">hello@dtbrix.com ↗</a>
+        <div class="actions">
+          <a class="button primary" href="https://www.linkedin.com/in/protmaks/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+          <a class="button secondary" href="https://medium.com/@protmaks" target="_blank" rel="noopener noreferrer">Read the blog ↗</a>
+        </div>
       </section>
     </main>
 
