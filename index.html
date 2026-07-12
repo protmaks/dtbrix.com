@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Maksim Pachkouski — Databricks MVP, data platform enthusiast, and community contributor."
+    />
+    <title>Maksim Pachkouski · Databricks MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #102522;
+        --muted: #58706b;
+        --paper: #f7f7f2;
+        --line: #cbd8d3;
+        --green: #0f6b58;
+        --lime: #d7ff5e;
+        --orange: #ff5f3d;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: "Manrope", Arial, sans-serif;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+      .nav {
+        height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { font-weight: 800; letter-spacing: -.06em; font-size: 1.45rem; }
+      .brand span { color: var(--green); }
+      .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: .86rem; font-weight: 700; }
+      .nav-links a:hover { color: var(--green); }
+
+      .hero {
+        min-height: 660px;
+        display: grid;
+        grid-template-columns: 1.3fr .7fr;
+        align-items: center;
+        gap: 64px;
+        padding: 72px 0 86px;
+      }
+      .eyebrow, .label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font: 500 .72rem/1 "DM Mono", monospace;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+      }
+      .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--orange); border-radius: 50%; }
+      h1 { max-width: 760px; margin: 24px 0; font-size: clamp(3.3rem, 7vw, 6.4rem); line-height: .98; letter-spacing: -.075em; }
+      h1 em { font-style: normal; color: var(--green); }
+      .intro { max-width: 600px; color: var(--muted); font-size: 1.12rem; line-height: 1.7; }
+      .actions { display: flex; gap: 16px; margin-top: 34px; flex-wrap: wrap; }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border: 1px solid var(--ink); font-size: .82rem; font-weight: 800; transition: transform .2s, background .2s; }
+      .button:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--ink); }
+      .button.primary { background: var(--lime); }
+      .button.secondary { border-color: var(--line); }
+
+      .portrait { position: relative; min-height: 405px; display: grid; place-items: center; overflow: hidden; background: var(--green); }
+      .portrait::before { content: ""; position: absolute; width: 330px; height: 330px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; }
+      .portrait::after { content: ""; position: absolute; inset: 20px; border: 1px solid rgba(255,255,255,.18); }
+      .monogram { z-index: 1; color: var(--lime); font-size: clamp(7rem, 17vw, 11rem); font-weight: 800; line-height: 1; letter-spacing: -.14em; transform: translateX(-.08em); }
+      .portrait-note { z-index: 1; position: absolute; left: 28px; bottom: 26px; color: #fff; font: .67rem/1.5 "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+
+      .statement { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 0; display: flex; justify-content: space-between; gap: 24px; color: var(--muted); font: .74rem/1.5 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
+      .statement strong { color: var(--green); }
+
+      section { padding: 116px 0; }
+      .section-heading { display: grid; grid-template-columns: .7fr 1.3fr; gap: 48px; margin-bottom: 52px; }
+      h2 { margin: 0; font-size: clamp(2.25rem, 4vw, 3.7rem); letter-spacing: -.065em; line-height: 1; }
+      .section-copy { margin: 0; color: var(--muted); line-height: 1.75; font-size: 1.04rem; }
+      .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+      .focus-card { min-height: 245px; padding: 28px; border-right: 1px solid var(--line); }
+      .focus-card:first-child { border-left: 1px solid var(--line); }
+      .focus-number { color: var(--orange); font: .75rem "DM Mono", monospace; }
+      h3 { margin: 50px 0 13px; font-size: 1.33rem; letter-spacing: -.045em; }
+      .focus-card p { color: var(--muted); font-size: .9rem; line-height: 1.65; margin: 0; }
+
+      .mvp { background: var(--ink); color: #f5f7ed; }
+      .mvp-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 60px; align-items: end; }
+      .mvp .label { color: var(--lime); }
+      .mvp h2 { margin-top: 20px; max-width: 620px; }
+      .mvp p { color: #bdd0c9; line-height: 1.75; }
+      .mvp-mark { border: 1px solid #42615a; padding: 30px; font: 500 .82rem/1.7 "DM Mono", monospace; color: var(--lime); }
+
+      .contact { text-align: center; padding: 126px 0; }
+      .contact h2 { max-width: 780px; margin: 20px auto 30px; }
+      .contact h2 span { color: var(--green); }
+      .contact p { max-width: 520px; margin: auto; color: var(--muted); line-height: 1.7; }
+      .contact .button { margin-top: 32px; }
+      footer { border-top: 1px solid var(--line); padding: 27px 0; display: flex; justify-content: space-between; color: var(--muted); font: .7rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
+
+      @media (max-width: 720px) {
+        .wrap { width: min(100% - 32px, 1160px); }
+        .nav { height: 70px; }
+        .nav-links a:not(:last-child) { display: none; }
+        .hero, .section-heading, .mvp-grid { grid-template-columns: 1fr; gap: 34px; }
+        .hero { min-height: auto; padding: 68px 0; }
+        .portrait { min-height: 300px; }
+        .statement { flex-direction: column; }
+        section { padding: 78px 0; }
+        .focus-grid { grid-template-columns: 1fr; }
+        .focus-card, .focus-card:first-child { border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        footer { gap: 12px; flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#top">maksim<span>.</span></a>
+        <div class="nav-links">
+          <a href="#focus">Focus</a>
+          <a href="#mvp">MVP</a>
+          <a href="#contact">Connect ↗</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <div class="wrap hero">
+        <div>
+          <div class="eyebrow">Data + AI practitioner</div>
+          <h1>Maksim<br />Pachkouski<br /><em>Databricks MVP.</em></h1>
+          <p class="intro">I help turn ambitious data ideas into reliable platforms, useful products, and stronger technical communities.</p>
+          <div class="actions">
+            <a class="button primary" href="#contact">Start a conversation ↗</a>
+            <a class="button secondary" href="#focus">Explore my work ↓</a>
+          </div>
+        </div>
+        <aside class="portrait" aria-label="Maksim Pachkouski monogram">
+          <div class="monogram">MP</div>
+          <div class="portrait-note">Building with data<br />from idea to impact</div>
+        </aside>
+      </div>
+
+      <div class="wrap statement">
+        <span>Based in Europe · Working globally</span>
+        <strong>Make data useful.</strong>
+        <span>Databricks MVP</span>
+      </div>
+
+      <section class="wrap" id="focus">
+        <div class="section-heading">
+          <div class="label">01 / Focus areas</div>
+          <div>
+            <h2>From raw data to real-world momentum.</h2>
+            <p class="section-copy">My work sits where platform engineering, analytics, and AI meet. I care about systems that are practical, understandable, and built to last.</p>
+          </div>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <div class="focus-number">01</div>
+            <h3>Data platforms</h3>
+            <p>Designing modern foundations that help teams move from fragmented data to trusted insight.</p>
+          </article>
+          <article class="focus-card">
+            <div class="focus-number">02</div>
+            <h3>Analytics &amp; AI</h3>
+            <p>Connecting the technical possibilities of data and AI to problems worth solving.</p>
+          </article>
+          <article class="focus-card">
+            <div class="focus-number">03</div>
+            <h3>Community</h3>
+            <p>Sharing lessons, patterns, and honest conversations that make the data community stronger.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="mvp" id="mvp">
+        <div class="wrap mvp-grid">
+          <div>
+            <div class="label">02 / Databricks MVP</div>
+            <h2>Learning in public. Building in the open.</h2>
+          </div>
+          <div>
+            <p>The Databricks MVP program recognizes community leaders who share knowledge and help others get more from the Data Intelligence Platform. It is a privilege to contribute to that conversation.</p>
+            <div class="mvp-mark">DATABRICKS<br />MVP · COMMUNITY<br />DATA · AI · IMPACT</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap contact" id="contact">
+        <div class="label">03 / Let’s connect</div>
+        <h2>Have a data challenge <span>worth talking about?</span></h2>
+        <p>I’m always glad to meet people building thoughtful things with data, analytics, and AI.</p>
+        <a class="button primary" href="mailto:hello@dtbrix.com">hello@dtbrix.com ↗</a>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span>© 2026 Maksim Pachkouski</span>
+      <span>Databricks MVP · dtbrix.com</span>
+    </footer>
+  </body>
+</html>
